@@ -170,18 +170,18 @@
 
   // ---------- imagem para o story ----------
   async function arte(p) {
-    const c = $("#tela-arte"), x = c.getContext("2d"), T = "Federo, Georgia, serif", S = '"Hanken Grotesk", sans-serif';
-    await Promise.all(["400 100px Federo", '800 60px "Hanken Grotesk"', '600 40px "Hanken Grotesk"'].map(f => document.fonts.load(f).catch(() => 0)));
+    const c = $("#tela-arte"), x = c.getContext("2d"), T = "\"Bebas Neue\", Impact, sans-serif", S = '"Hanken Grotesk", sans-serif';
+    await Promise.all(['400 100px "Bebas Neue"', '800 60px "Hanken Grotesk"', '600 40px "Hanken Grotesk"'].map(f => document.fonts.load(f).catch(() => 0)));
     x.fillStyle = "#c22a1b"; x.fillRect(0, 0, 1080, 1920);
     const im = U.imagem(p.foto) ? await new Promise(r => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => r(i); i.onerror = () => r(null); i.src = p.foto; }) : null;
     x.fillStyle = "#ecd9b4"; x.fillRect(0, 0, 1080, 1020);
     if (im) { const k = Math.max(1080 / im.width, 1020 / im.height); x.save(); x.beginPath(); x.rect(0, 0, 1080, 1020); x.clip(); x.drawImage(im, (1080 - im.width * k) / 2, (1020 - im.height * k) / 2, im.width * k, im.height * k); x.restore(); }
     x.fillStyle = "#1b1513"; x.beginPath(); x.ellipse(540, 190, 210, 112, 0, 0, 7); x.fill(); x.strokeStyle = "#fbf3e2"; x.lineWidth = 4; x.beginPath(); x.ellipse(540, 190, 194, 96, 0, 0, 7); x.stroke();
-    x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fbf3e2"; x.font = "400 104px " + T; x.fillText("Delci", 540, 194);
+    x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fbf3e2"; const cheia = (t, y, tam) => { x.font = "400 " + tam + "px " + T; x.fillText(t, 540, y); }; cheia("Delci", 196, 128);
     x.font = "600 42px " + S; x.fillText("Destaque da semana", 540, 1105);
     const quebra = (t, f, larg) => { x.font = f; const l = []; let a = ""; for (const w of t.split(" ")) { if (a && x.measureText(a + " " + w).width > larg) { l.push(a); a = w; } else a = a ? a + " " + w : w; } l.push(a); return l; };
-    let tam = 124, l; do { l = quebra(p.nome, "400 " + tam + "px " + T, 940); tam -= 8; } while ((l.length > 2 || l.some(t => x.measureText(t).width > 940)) && tam > 48); tam += 8;
-    let y = 1230; l.forEach(t => { x.fillText(t, 540, y); y += tam * 1.08; });
+    let tam = 140, l; do { l = quebra(p.nome, "400 " + tam + "px " + T, 940); tam -= 8; } while ((l.length > 2 || l.some(t => x.measureText(t).width > 940)) && tam > 48); tam += 8;
+    let y = 1230; l.forEach(t => { cheia(t, y, tam); y += tam * .98; });
     if (p.destaque_texto) { x.font = "600 44px " + S; x.fillText(p.destaque_texto, 540, y - 10, 960); }
     const v = U.preco(p); if (v !== null) { const t = dinheiro(v); x.font = "800 128px " + S; const w = x.measureText(t).width, a = 540 - w / 2 - 80, b = 540 + w / 2 + 50; x.fillStyle = "#ffcf3f"; x.beginPath(); x.moveTo(a, 1605); x.lineTo(a + 50, 1515); x.lineTo(b, 1515); x.lineTo(b, 1695); x.lineTo(a + 50, 1695); x.closePath(); x.fill(); x.fillStyle = "#1b1513"; x.fillText(t, 552, 1610); }
     x.fillStyle = "#fff"; x.font = "600 42px " + S; x.fillText(U.onde(p), 540, 1775);
