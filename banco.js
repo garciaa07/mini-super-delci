@@ -75,6 +75,15 @@
       try { guardaSessao(await pede("/auth/v1/token?grant_type=password", { method: "POST", headers: { apikey: chave, "Content-Type": "application/json" }, body: JSON.stringify({ email, password: senha }) })); }
       catch (e) { throw e.status === 400 ? erro("E-mail ou senha não conferem.") : e.status === 429 ? erro("Muitas tentativas. Espere um minuto.") : e.status ? erro("Não consegui entrar. Confira a chave em config.js.") : e; }
     },
+    // confere a senha atual entrando de novo; depois troca e tira os outros aparelhos
+    async trocarSenha(atual, nova) {
+      const quem = await pede("/auth/v1/user", { headers: await comToken() });
+      try { guardaSessao(await pede("/auth/v1/token?grant_type=password", { method: "POST", headers: { apikey: chave, "Content-Type": "application/json" }, body: JSON.stringify({ email: quem.email, password: atual }) })); }
+      catch (e) { throw e.status === 400 ? Object.assign(erro("A senha atual não confere."), { qual: "atual" }) : e.status === 429 ? erro("Muitas tentativas. Espere um minuto.") : e; }
+      try { await pede("/auth/v1/user", { method: "PUT", headers: await comToken({ "Content-Type": "application/json" }), body: JSON.stringify({ password: nova, current_password: atual }) }); }
+      catch (e) { const c = (e.detalhe || {}).error_code; throw c === "same_password" ? Object.assign(erro("A nova senha precisa ser diferente da atual."), { qual: "nova" }) : c === "weak_password" ? Object.assign(erro("Essa senha é fácil de adivinhar. Use uma maior, com letras e números."), { qual: "nova" }) : e.status ? erro("Não consegui trocar a senha. Tente de novo.") : e; }
+      try { await pede("/auth/v1/logout?scope=others", { method: "POST", headers: await comToken() }); return true; } catch (e) { return false; }
+    },
     async sair() { try { await pede("/auth/v1/logout", { method: "POST", headers: await comToken() }); } catch (e) { /* sai daqui mesmo assim */ } guarda.tirar(SES); },
     async entrou() { if (!guarda.ler(SES)) return false; try { await token(); return true; } catch (e) { return !e.status; } },
     copia: () => guarda.ler(COPIA)
@@ -84,7 +93,7 @@
   const alvo = real ? banco : demo;
   window.Banco = {
     real, aoMudar: f => ouvintes.push(f), ler: () => alvo.ler(), salvar: (t, o) => alvo.salvar(t, o), apagar: (t, i) => alvo.apagar(t, i), foto: b => alvo.foto(b),
-    entrar: (e, s) => alvo.entrar(e, s), sair: () => alvo.sair(), entrou: () => alvo.entrou(), copia: () => real ? banco.copia() : null, zerar: () => demo.zerar()
+    entrar: (e, s) => alvo.entrar(e, s), sair: () => alvo.sair(), entrou: () => alvo.entrou(), trocarSenha: real ? (a, n) => banco.trocarSenha(a, n) : null, copia: () => real ? banco.copia() : null, zerar: () => demo.zerar()
   };
 
   // ---------- ajudas usadas no site, no painel e na TV ----------

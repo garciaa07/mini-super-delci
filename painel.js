@@ -126,7 +126,7 @@
   // ---------- fichas ----------
   const dl = $("#ficha"), F = $("#form"); let aoSalvar, inicial = "";
   const retrato = () => [...F.querySelectorAll("input,select,textarea")].map(i => i.type === "checkbox" ? i.checked : i.value).join("|");
-  function abreFicha(t, nos, salva, apaga) { $("#ficha-titulo").textContent = t; $("#campos").replaceChildren(...nos.flat()); $("#form-erro").textContent = ""; $("#apagar").hidden = !apaga; $("#apagar").onclick = apaga; aoSalvar = salva; dl.showModal(); dl.scrollTop = 0; inicial = retrato(); }
+  function abreFicha(t, nos, salva, apaga, botao) { $("#salvar").textContent = botao || "Salvar e publicar"; $("#ficha-titulo").textContent = t; $("#campos").replaceChildren(...nos.flat()); $("#form-erro").textContent = ""; $("#apagar").hidden = !apaga; $("#apagar").onclick = apaga; aoSalvar = salva; dl.showModal(); dl.scrollTop = 0; inicial = retrato(); }
   const fecha = () => retrato() === inicial ? dl.close() : pergunta("Fechar sem salvar as mudanças?", () => dl.close(), "Sim, fechar");
   $("#fechar").onclick = fecha; dl.addEventListener("cancel", e => { e.preventDefault(); fecha(); });
   F.onsubmit = async e => { e.preventDefault(); const er = $("#form-erro"), b = $("#salvar"); er.textContent = ""; F.querySelectorAll("[aria-invalid]").forEach(i => i.removeAttribute("aria-invalid")); b.disabled = true; try { await aoSalvar(); dl.close(); } catch (x) { er.textContent = x.amigavel ? x.message : "Não consegui salvar. Tente de novo."; if (x.campo) { x.campo.setAttribute("aria-invalid", "true"); x.campo.focus(); } } b.disabled = false; };
@@ -153,6 +153,20 @@
       await foto.pronto(); await grava("eventos", Object.assign(o, { titulo: F.titulo.value.trim(), data: F.data.value, texto: F.texto.value.trim(), foto: foto.valor() }));
     }, p && apagador("eventos", p, p.titulo));
   }
+
+  // ---------- trocar a senha ----------
+  const botaoSenha = $("#trocar-senha") || el("button"); botaoSenha.hidden = !Banco.trocarSenha;
+  botaoSenha.onclick = () => {
+    const c = (nome, rot, auto, dica) => { const r = campo(nome, rot, "", { type: "password", max: 72, dica }); r[1].autocomplete = auto; return r; };
+    abreFicha("Trocar minha senha", [c("atual", "Senha atual", "current-password"), c("nova", "Nova senha", "new-password", "Pelo menos 8 letras ou números."), c("repete", "Repita a nova senha", "new-password")], async () => {
+      const a = F.atual.value, n = F.nova.value;
+      if (!a) recusa("Escreva a senha atual.", F.atual); if (n.length < 8) recusa("A nova senha precisa ter pelo menos 8 letras ou números.", F.nova);
+      if (n !== F.repete.value) recusa("As duas senhas novas estão diferentes.", F.repete); if (n === a) recusa("A nova senha precisa ser diferente da atual.", F.nova);
+      let fora; try { fora = await Banco.trocarSenha(a, n); } catch (x) { if (x.qual) x.campo = F[x.qual]; throw x; }
+      avisa(fora ? "Senha trocada. Os outros aparelhos vão precisar entrar de novo." : "Senha trocada");
+    }, null, "Trocar senha");
+  };
+  dl.addEventListener("close", () => { F.querySelectorAll("[type=password]").forEach(i => { i.value = ""; }); });
 
   // ---------- imagem para o story ----------
   async function arte(p) {
