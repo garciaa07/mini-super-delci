@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delci, armazém e padaria em Sapiranga</title>
-<meta name="description" content="Veja os destaques da semana, as cucas e os horários das duas lojas da Delci em Sapiranga.">
+<title>Armazém e padaria, site de demonstração</title>
+<meta name="description" content="Veja os destaques da semana, as cucas e os horários das duas lojas.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1b1513">
 <link rel="icon" href="favicon.svg">
@@ -16,15 +16,15 @@
 <a class="pular" href="#semana">Pular para os destaques</a>
 <p class="demo">Site de demonstração. Preços fictícios.</p>
 <header class="topo">
-  <a class="marca" href="#inicio" aria-label="Delci, início">Delci</a>
-  <nav aria-label="Principal"><a href="#semana">Semana</a><a href="#produtos">Produtos</a><a href="#lojas">Lojas</a><a href="#delci">A Delci</a></nav>
+  <a class="marca" href="#inicio" aria-label="Padaria, início">Padaria</a>
+  <nav aria-label="Principal"><a href="#semana">Semana</a><a href="#produtos">Produtos</a><a href="#lojas">Lojas</a><a href="#sobre">A padaria</a></nav>
   <button class="botao pequeno" id="abrir-lista" type="button">Encomenda <span id="qtd" hidden></span></button>
 </header>
 <main>
 <section class="abre" id="inicio">
-  <picture><source media="(max-width: 820px)" srcset="img/fachada-celular.webp" width="1400" height="1204"><img src="img/fachada-computador.webp" width="2400" height="1230" alt="Fachada da Delci: parede de tijolo, placa oval, cuca no balcão e uma Kombi branca na rua" fetchpriority="high"></picture>
+  <picture><source media="(max-width: 820px)" srcset="img/fachada-celular.webp" width="1400" height="1204"><img src="img/fachada-computador.webp" width="2400" height="1230" alt="Fachada da padaria: parede de tijolo, placa oval, cuca no balcão e uma Kombi branca na rua" fetchpriority="high"></picture>
   <div class="abre-texto">
-    <h1>A cuca da Delci sai do forno aqui no bairro</h1>
+    <h1>A cuca sai do forno aqui no bairro</h1>
     <p>Veja o que tem de bom esta semana e em qual loja encontrar.</p>
     <div class="acoes"><a class="botao" href="#semana">Ver a semana</a><a class="botao vazado" href="#lojas">Como chegar</a></div>
     <ul class="agora" id="agora" aria-label="Situação das lojas"></ul>
@@ -37,7 +37,7 @@
   <div class="vitrine" id="vitrine"></div>
 </section>
 <section class="faixa clara" id="produtos">
-  <div class="cabeca"><h2>O que tem na Delci</h2></div>
+  <div class="cabeca"><h2>O que tem na padaria</h2></div>
   <div class="filtros">
     <div class="grupo" id="categorias" role="group" aria-label="Tipo de produto"></div>
     <div class="grupo lojas-filtro" id="filtro-loja" role="group" aria-label="Loja"></div>
@@ -49,16 +49,16 @@
   <div class="cabeca"><h2>Duas lojas, a mesma cuca</h2></div>
   <div class="duas" id="lista-lojas"></div>
 </section>
-<section class="faixa delci" id="delci">
-  <div class="delci-placa" id="delci-foto"></div>
-  <div><h2 id="sobre-titulo"></h2><p id="sobre-texto"></p><a class="link" href="https://www.instagram.com/minisuperdelci/" rel="noopener" target="_blank">Ver a turma no Instagram</a></div>
+<section class="faixa sobre" id="sobre">
+  <div class="sobre-placa" id="sobre-foto"></div>
+  <div><h2 id="sobre-titulo"></h2><p id="sobre-texto"></p></div>
 </section>
 <section class="faixa clara" id="festas" hidden>
-  <div class="cabeca"><h2>Acontece na Delci</h2></div>
+  <div class="cabeca"><h2>Acontece na padaria</h2></div>
   <div class="festas" id="lista-festas"></div>
 </section>
 </main>
-<footer><span class="marca">Delci</span><p>Armazém e padaria. Sapiranga, RS.</p><p class="rodape-links"><a href="painel.html">Área da loja</a><a href="tv.html">Tela da TV</a></p></footer>
+<footer><span class="marca">Padaria</span><p>Armazém e padaria. Site de demonstração.</p><p class="rodape-links"><a href="painel.html">Área da loja</a><a href="tv.html">Tela da TV</a></p></footer>
 
 <dialog id="lista" aria-labelledby="lista-titulo">
   <div class="gaveta">

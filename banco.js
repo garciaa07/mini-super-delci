@@ -1,6 +1,6 @@
 // Guarda e busca as informações. Com config.js vazio, usa o navegador; preenchido, usa o Supabase.
 (function () {
-  const C = window.DELCI_CONFIG || {}, base = (C.url || "").trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, ""), chave = (C.chave || "").trim();
+  const C = window.LOJA_CONFIG || {}, base = (C.url || "").trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, ""), chave = (C.chave || "").trim();
   const real = !!(base && chave), TABELAS = ["produtos", "lojas", "eventos", "ajustes"];
   const guarda = {
     ler(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
@@ -11,9 +11,9 @@
   const erro = t => Object.assign(new Error(t), { amigavel: true });
 
   // ---------- demonstração ----------
-  const DEMO = "delci-demo-1";
+  const DEMO = "loja-demo-1";
   const demo = {
-    async ler() { return guarda.ler(DEMO) || window.DELCI_EXEMPLO(); },
+    async ler() { return guarda.ler(DEMO) || window.LOJA_EXEMPLO(); },
     async salvar(tab, o) {
       const d = await this.ler(), i = d[tab].findIndex(x => x.id === o.id);
       if (i < 0) d[tab].push(o); else d[tab][i] = Object.assign({}, d[tab][i], o);
@@ -22,14 +22,14 @@
     async apagar(tab, id) { const d = await this.ler(); d[tab] = d[tab].filter(x => x.id !== id); this.gravar(d); },
     gravar(d) { try { guarda.por(DEMO, d); } catch (e) { throw erro("O navegador ficou sem espaço para as fotos da demonstração. Use uma foto menor."); } avisa(); },
     foto: blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(erro("Não consegui ler a foto.")); r.readAsDataURL(blob); }),
-    async entrar() { guarda.por("delci-demo-entrou", true); },
-    async sair() { guarda.tirar("delci-demo-entrou"); },
-    async entrou() { return !!guarda.ler("delci-demo-entrou"); },
+    async entrar() { guarda.por("loja-demo-entrou", true); },
+    async sair() { guarda.tirar("loja-demo-entrou"); },
+    async entrou() { return !!guarda.ler("loja-demo-entrou"); },
     zerar() { guarda.tirar(DEMO); avisa(); }
   };
 
   // ---------- Supabase ----------
-  const SES = "delci-sessao", COPIA = "delci-copia";
+  const SES = "loja-sessao", COPIA = "loja-copia";
   let renovando = null;
   async function pede(caminho, op = {}) {
     let r;

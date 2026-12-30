@@ -71,7 +71,7 @@
     const s = el("form", { class: "caixa", novalidate: true }), foto = campoFoto(a.sobre_foto);
     s.append(...campo("t", "Título", a.sobre_titulo, { max: 80 }), ...campo("x", "História", a.sobre_texto, { area: 6, max: 900 }), ...foto.nos, el("button", { class: "botao", type: "submit" }, "Salvar história"));
     s.onsubmit = async e => { e.preventDefault(); try { await foto.pronto(); await muda("ajustes", a, { sobre_titulo: s.t.value.trim(), sobre_texto: s.x.value.trim(), sobre_foto: foto.valor() }, "História publicada"); } catch (x) { falhou(x); } };
-    return [titulo("Avisos"), f, el("h2", {}, "Feriados e dias fechados"), ...a.fechados.filter(x => x.data >= hoje).map(x => el("div", { class: "caixa topo-tela" }, el("strong", {}, U.data(x.data) + (x.motivo ? ", " + x.motivo : "")), el("button", { type: "button", class: "link", "aria-label": "Tirar " + U.data(x.data), onclick: () => muda("ajustes", a, { fechados: a.fechados.filter(y => y !== x) }, "Dia retirado") }, "Tirar"))), g, el("h2", {}, "A história da Delci"), s,
+    return [titulo("Avisos"), f, el("h2", {}, "Feriados e dias fechados"), ...a.fechados.filter(x => x.data >= hoje).map(x => el("div", { class: "caixa topo-tela" }, el("strong", {}, U.data(x.data) + (x.motivo ? ", " + x.motivo : "")), el("button", { type: "button", class: "link", "aria-label": "Tirar " + U.data(x.data), onclick: () => muda("ajustes", a, { fechados: a.fechados.filter(y => y !== x) }, "Dia retirado") }, "Tirar"))), g, el("h2", {}, "A história da loja"), s,
       Banco.real ? null : el("button", { type: "button", class: "link", id: "zerar", onclick: () => pergunta("Apagar as mudanças de teste e voltar aos exemplos?", async () => { Banco.zerar(); D = await Banco.ler(); mostra(); avisa("Exemplos de volta"); }) }, "Voltar aos dados de exemplo")];
   }
   function lojas() {
@@ -177,7 +177,7 @@
     x.fillStyle = "#ecd9b4"; x.fillRect(0, 0, 1080, 1020);
     if (im) { const k = Math.max(1080 / im.width, 1020 / im.height); x.save(); x.beginPath(); x.rect(0, 0, 1080, 1020); x.clip(); x.drawImage(im, (1080 - im.width * k) / 2, (1020 - im.height * k) / 2, im.width * k, im.height * k); x.restore(); }
     x.fillStyle = "#1b1513"; x.beginPath(); x.ellipse(540, 190, 210, 112, 0, 0, 7); x.fill(); x.strokeStyle = "#fbf3e2"; x.lineWidth = 4; x.beginPath(); x.ellipse(540, 190, 194, 96, 0, 0, 7); x.stroke();
-    x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fbf3e2"; const cheia = (t, y, tam) => { x.font = "400 " + tam + "px " + T; x.fillText(t, 540, y); }; cheia("Delci", 196, 128);
+    x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fbf3e2"; const cheia = (t, y, tam) => { x.font = "400 " + tam + "px " + T; x.fillText(t, 540, y); }; cheia("Padaria", 196, 128);
     x.font = "600 42px " + S; x.fillText("Destaque da semana", 540, 1105);
     const quebra = (t, f, larg) => { x.font = f; const l = []; let a = ""; for (const w of t.split(" ")) { if (a && x.measureText(a + " " + w).width > larg) { l.push(a); a = w; } else a = a ? a + " " + w : w; } l.push(a); return l; };
     let tam = 140, l; do { l = quebra(p.nome, "400 " + tam + "px " + T, 940); tam -= 8; } while ((l.length > 2 || l.some(t => x.measureText(t).width > 940)) && tam > 48); tam += 8;
@@ -185,7 +185,7 @@
     if (p.destaque_texto) { x.font = "600 44px " + S; x.fillText(p.destaque_texto, 540, y - 10, 960); }
     const v = U.preco(p); if (v !== null) { const t = dinheiro(v); x.font = "800 128px " + S; const w = x.measureText(t).width, a = 540 - w / 2 - 80, b = 540 + w / 2 + 50; x.fillStyle = "#ffcf3f"; x.beginPath(); x.moveTo(a, 1605); x.lineTo(a + 50, 1515); x.lineTo(b, 1515); x.lineTo(b, 1695); x.lineTo(a + 50, 1695); x.closePath(); x.fill(); x.fillStyle = "#1b1513"; x.fillText(t, 552, 1610); }
     x.fillStyle = "#fff"; x.font = "600 42px " + S; x.fillText(U.onde(p), 540, 1775);
-    $("#baixar").href = c.toDataURL("image/png"); $("#baixar").download = "delci-" + p.id + ".png"; $("#arte").showModal();
+    $("#baixar").href = c.toDataURL("image/png"); $("#baixar").download = "loja-" + p.id + ".png"; $("#arte").showModal();
   }
   $("#arte-fechar").onclick = () => $("#arte").close();
   abre();

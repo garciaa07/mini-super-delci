@@ -1,6 +1,6 @@
 // Dados de exemplo da demonstração. Preços fictícios.
-// Endereços e horários vieram do Instagram e do Google em dezembro de 2026; confirmar com a loja.
-window.DELCI_EXEMPLO = function () {
+// Lojas, endereços e horários são só de exemplo.
+window.LOJA_EXEMPLO = function () {
   const dia = n => new Date(Date.now() + n * 864e5).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
   const p = (id, categoria, nome, preco, unidade, descricao, foto, mais) => Object.assign({
     id, categoria, nome, preco, unidade, descricao, foto: foto ? "img/" + foto + ".webp" : "", loja1: true, loja2: true,
@@ -27,17 +27,17 @@ window.DELCI_EXEMPLO = function () {
   return {
     produtos,
     lojas: [
-      { id: 1, nome: "Loja 1, Amaral Ribeiro", endereco: "Rua Visconde do Cairu, 363", cidade: "Sapiranga, RS", whatsapp: "", mapa: "https://www.google.com/maps/search/?api=1&query=Mini+Super+Delci+Rua+Visconde+do+Cairu+363+Sapiranga", horarios: { semana, sabado: semana, domingo: [] } },
-      { id: 2, nome: "Loja 2, General Osório", endereco: "Rua General Osório, 103, sala 3", cidade: "Sapiranga, RS", whatsapp: "", mapa: "https://www.google.com/maps/search/?api=1&query=Mini+Super+Delci+02+Rua+General+Osorio+103+Sapiranga", horarios: { semana: semana2, sabado: semana2, domingo: [] } }
+      { id: 1, nome: "Loja 1, Bairro", endereco: "Rua Exemplo, 100", cidade: "Sua cidade", whatsapp: "", mapa: "https://www.google.com/maps", horarios: { semana, sabado: semana, domingo: [] } },
+      { id: 2, nome: "Loja 2, Centro", endereco: "Rua Exemplo, 200", cidade: "Sua cidade", whatsapp: "", mapa: "https://www.google.com/maps", horarios: { semana: semana2, sabado: semana2, domingo: [] } }
     ],
     eventos: [
-      { id: "festa-rua", titulo: "Festa na rua da Delci", data: "2026-11-28", texto: "A Visconde do Cairu fechou de uma quadra a outra para receber os amigos e clientes.", foto: "" },
+      { id: "festa-rua", titulo: "Festa na rua da padaria", data: "2026-11-28", texto: "Uma tarde na frente da loja para receber os amigos e clientes.", foto: "" },
       { id: "halloween", titulo: "Halloween da padaria", data: "2026-10-31", texto: "Festa à fantasia na frente da loja, a partir das 16h.", foto: "" }
     ],
     ajustes: [{
       id: 1, aviso: "Encomende sua cuca e retire na loja que preferir.", aviso_ativo: true, fechados: [],
-      sobre_titulo: "O nome na placa é de uma pessoa de verdade",
-      sobre_texto: "A Delci tem padaria, armazém, uma Kombi e até uma banda com o nome dela. Este espaço é para a história da família, contada por quem está atrás do balcão.",
+      sobre_titulo: "A história de quem faz o pão",
+      sobre_texto: "Este espaço é para a história da sua loja: como começou, quem está atrás do balcão e o que faz o cliente voltar.",
       sobre_foto: ""
     }]
   };

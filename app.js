@@ -1,7 +1,7 @@
 (function () {
   const $ = s => document.querySelector(s), { el, dinheiro, hora } = U;
   let D = null, cat = "Tudo", loja = 0, lista = {};
-  try { lista = JSON.parse(localStorage.getItem("delci-lista")) || {}; } catch (e) { lista = {}; }
+  try { lista = JSON.parse(localStorage.getItem("loja-lista")) || {}; } catch (e) { lista = {}; }
   const foto = (p, preguica) => { const u = U.imagem(p.foto); return el("div", { class: "foto" }, u ? el("img", { src: u, alt: p.nome || p.titulo || "", loading: preguica ? "lazy" : null }) : el("div", { class: "sem-foto", "aria-hidden": "true" }, (p.nome || "D").charAt(0))); };
   const etiqueta = p => {
     const v = U.preco(p); if (v === null || v === undefined || v === "") return null;
@@ -26,14 +26,14 @@
     $("#filtro-loja").replaceChildren(...[[0, "As duas lojas"], ...D.lojas.map(l => [l.id, l.nome.split(",").pop().trim()])].map(([n, t]) => el("button", { type: "button", "data-n": n, "aria-pressed": String(n === loja), onclick: () => { loja = n; grade(); } }, t)));
     grade();
     $("#lista-lojas").replaceChildren(...D.lojas.map(l => {
-      const s = U.aberta(l, a), h = l.horarios || {}, t = x => x && x.length ? x.map(y => hora(y[0]) + " às " + hora(y[1])).join(" e ") : "Fechada", w = zap(l.whatsapp, "Oi! Vim pelo site da Delci.");
+      const s = U.aberta(l, a), h = l.horarios || {}, t = x => x && x.length ? x.map(y => hora(y[0]) + " às " + hora(y[1])).join(" e ") : "Fechada", w = zap(l.whatsapp, "Oi! Vim pelo site.");
       const extra = (a.fechados || []).filter(f => f.data >= hoje).sort((x, y) => x.data < y.data ? -1 : 1);
       return el("article", { class: "loja" }, el("h3", {}, l.nome), el("p", { class: "situacao" }, el("i", { class: "ponto" + (s.sim ? " sim" : "") }), s.texto), el("p", {}, l.endereco), el("p", {}, l.cidade),
         el("dl", {}, el("dt", {}, "Segunda a sexta"), el("dd", {}, t(h.semana)), el("dt", {}, "Sábado"), el("dd", {}, t(h.sabado)), el("dt", {}, "Domingo"), el("dd", {}, t(h.domingo)), extra.map(f => [el("dt", {}, U.data(f.data)), el("dd", {}, "Fechada" + (f.motivo ? ", " + f.motivo : ""))])),
         el("div", { class: "acoes" }, U.link(l.mapa) ? el("a", { class: "botao", href: U.link(l.mapa), target: "_blank", rel: "noopener" }, "Como chegar") : null, l.whatsapp ? el("a", { class: "botao vazado", href: w, target: "_blank", rel: "noopener" }, "WhatsApp") : null));
     }));
     $("#sobre-titulo").textContent = a.sobre_titulo || ""; $("#sobre-texto").textContent = a.sobre_texto || "";
-    $("#delci-foto").replaceChildren(el("img", { src: U.imagem(a.sobre_foto) || "img/cena-celular.webp", alt: a.sobre_foto ? "Família da Delci" : "Placa da Delci na parede de tijolo", loading: "lazy" }));
+    $("#sobre-foto").replaceChildren(el("img", { src: U.imagem(a.sobre_foto) || "img/cena-celular.webp", alt: a.sobre_foto ? "A turma da padaria" : "Placa da padaria na parede de tijolo", loading: "lazy" }));
     $("#festas").hidden = !D.eventos.length;
     $("#lista-festas").replaceChildren(...D.eventos.slice().sort((x, y) => (x.data >= hoje) !== (y.data >= hoje) ? (x.data >= hoje ? -1 : 1) : x.data >= hoje ? (x.data < y.data ? -1 : 1) : (x.data > y.data ? -1 : 1)).slice(0, 6).map(e => el("article", { class: "festa" }, el("time", { datetime: e.data }, U.data(e.data), el("span", {}, e.data > hoje ? "Vem aí" : e.data === hoje ? "É hoje" : "Já aconteceu")), el("div", {}, el("h3", {}, e.titulo), el("p", {}, e.texto), U.imagem(e.foto) ? el("img", { src: U.imagem(e.foto), alt: "", loading: "lazy" }) : null))));
     const sel = $("#p-loja"), antes = sel.value; sel.replaceChildren(el("option", { value: "" }, "Escolha"), ...D.lojas.map(l => el("option", { value: l.id }, l.nome))); sel.value = antes;
@@ -55,7 +55,7 @@
   function torrada(t) { const e = $("#torrada"); e.textContent = t; e.classList.add("sobe"); clearTimeout(relogio); relogio = setTimeout(() => e.classList.remove("sobe"), 2600); }
   function soma(id, n, avisa) {
     lista[id] = Math.min(30, (lista[id] || 0) + n); if (lista[id] < 1) delete lista[id];
-    try { localStorage.setItem("delci-lista", JSON.stringify(lista)); } catch (e) { /* segue só nesta página */ }
+    try { localStorage.setItem("loja-lista", JSON.stringify(lista)); } catch (e) { /* segue só nesta página */ }
     linhas(); if (avisa) torrada("Entrou na sua encomenda");
   }
   function linhas() {
@@ -78,7 +78,7 @@
     [n, l, d].forEach(x => x.setAttribute("aria-invalid", String(!!er && er[0] === x)));
     $("#erro").textContent = er ? er[1] : ""; if (er) { er[0].focus(); return; }
     const obs = $("#p-obs").value.trim();
-    const t = ["Oi! Quero fazer uma encomenda pelo site da Delci.", "", ...achados().map(x => "• " + x.q + (x.p.unidade === "kg" ? " kg de " : "x ") + x.p.nome + (U.preco(x.p) === null ? "" : " (" + dinheiro(U.preco(x.p) * x.q) + ")")), "", "*Total previsto:* " + $("#total").textContent, "*Nome:* " + n.value.trim(), "*Retirar:* " + L.nome, "*Dia:* " + U.data(d.value), ...(obs ? ["*Recado:* " + obs] : [])].join("\n").replace(/\u00a0/g, " ");
+    const t = ["Oi! Quero fazer uma encomenda pelo site.", "", ...achados().map(x => "• " + x.q + (x.p.unidade === "kg" ? " kg de " : "x ") + x.p.nome + (U.preco(x.p) === null ? "" : " (" + dinheiro(U.preco(x.p) * x.q) + ")")), "", "*Total previsto:* " + $("#total").textContent, "*Nome:* " + n.value.trim(), "*Retirar:* " + L.nome, "*Dia:* " + U.data(d.value), ...(obs ? ["*Recado:* " + obs] : [])].join("\n").replace(/\u00a0/g, " ");
     open(zap(L.whatsapp, t), "_blank", "noopener");
   };
 
@@ -86,7 +86,7 @@
     const f = $("#falha");
     try { D = await Banco.ler(); f.hidden = true; }
     catch (e) { const c = D || Banco.copia(); f.hidden = false; f.textContent = c ? "Mostrando as últimas informações salvas. Confirme preços e horários na loja." : "Não consegui carregar as informações agora. Atualize a página daqui a pouco."; D = c || { produtos: [], lojas: [], eventos: [], ajustes: [{}] }; }
-    if (Banco.real && !DELCI_CONFIG.demonstracao) document.querySelector(".demo").hidden = true;
+    if (Banco.real && !LOJA_CONFIG.demonstracao) document.querySelector(".demo").hidden = true;
     desenha();
   }
   Banco.aoMudar(carrega); carrega(); setInterval(() => D && desenhaStatus(), 60000);
