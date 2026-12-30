@@ -63,7 +63,7 @@
   }
   function avisos() {
     const a = D.ajustes[0], f = el("form", { class: "caixa", novalidate: true });
-    f.append(...campo("aviso", "Faixa de aviso no topo do site", a.aviso, { max: 140 }), chave("aviso_ativo", "Mostrar a faixa no site", a.aviso_ativo), el("button", { class: "botao", type: "submit" }, "Salvar aviso"));
+    f.append(...campo("aviso", "Faixa de aviso na página inicial", a.aviso, { max: 140 }), chave("aviso_ativo", "Mostrar a faixa no site", a.aviso_ativo), el("button", { class: "botao", type: "submit" }, "Salvar aviso"));
     f.onsubmit = e => { e.preventDefault(); muda("ajustes", a, { aviso: f.aviso.value.trim(), aviso_ativo: f.aviso_ativo.checked }, "Aviso publicado"); };
     const g = el("form", { class: "caixa", novalidate: true }), er = el("p", { class: "erro", role: "alert" }), hoje = U.agora().data;
     g.append(...campo("dia", "Dia em que as lojas não abrem", "", { type: "date", min: hoje }), ...campo("motivo", "Motivo (opcional)", "", { max: 40 }), er, el("button", { class: "botao", type: "submit" }, "Incluir dia fechado"));
@@ -141,7 +141,7 @@
     abreFicha(p ? "Mudar produto" : "Novo produto", [foto.nos, campo("nome", "Nome", o.nome, { max: 80 }), el("div", { class: "dois" }, el("div", {}, campo("preco", "Preço", mostraNum(o.preco), { modo: "decimal", max: 10 })), el("div", {}, campo("unidade", "Por", o.unidade, { lista: UNID }))), campo("categoria", "Tipo", o.categoria, { lista: CATS }), campo("descricao", "Descrição curta (opcional)", o.descricao, { area: 2, max: 140 }), el("span", { class: "rotulo" }, "Onde tem?"), chave("loja1", D.lojas[0].nome, o.loja1), chave("loja2", D.lojas[1].nome, o.loja2), chave("disponivel", "Tem hoje", o.disponivel), chave("encomenda", "Aceita encomenda pelo site", o.encomenda), d, cx], async () => {
       const n = { nome: F.nome.value.trim(), preco: numero(F.preco.value), unidade: F.unidade.value, categoria: F.categoria.value, descricao: F.descricao.value.trim(), destaque_texto: F.destaque_texto.value.trim(), preco_destaque: numero(F.preco_destaque.value), destaque_inicio: F.destaque_inicio.value || null, destaque_fim: F.destaque_fim.value || null };
       for (const k of ["loja1", "loja2", "disponivel", "encomenda", "destaque"]) n[k] = F[k].checked;
-      if (!n.nome) recusa("Escreva o nome do produto.", F.nome); if (Number.isNaN(n.preco)) recusa("Escreva o preço assim: 25,00.", F.preco); if (Number.isNaN(n.preco_destaque)) recusa("Escreva o preço especial assim: 25,00.", F.preco_destaque);
+      if (!n.nome) recusa("Escreva o nome do produto.", F.nome); if (Number.isNaN(n.preco)) recusa("Escreva o preço assim: 25,00.", F.preco); if (Number.isNaN(n.preco_destaque)) recusa("Escreva o preço especial assim: 25,00.", F.preco_destaque); if (n.destaque && n.preco !== null && n.preco_destaque !== null && n.preco_destaque >= n.preco) recusa("O preço especial precisa ser menor que o preço normal.", F.preco_destaque);
       if (!n.loja1 && !n.loja2) recusa("Marque pelo menos uma loja. Se acabou, desmarque “Tem hoje”.", F.loja1); if (n.destaque && n.destaque_inicio && n.destaque_fim && n.destaque_fim < n.destaque_inicio) recusa("O destaque precisa terminar depois de começar.", F.destaque_fim);
       await foto.pronto(); await grava("produtos", Object.assign(o, n, { foto: foto.valor() }));
     }, p && apagador("produtos", p, p.nome));

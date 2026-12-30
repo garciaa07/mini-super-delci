@@ -72,7 +72,9 @@
     e.preventDefault();
     const n = $("#p-nome"), l = $("#p-loja"), d = $("#p-dia"), a = D.ajustes[0] || {}, L = D.lojas.find(x => String(x.id) === l.value);
     const falta = L && achados().filter(x => !x.p["loja" + L.id]).map(x => x.p.nome);
-    const er = !n.value.trim() ? [n, "Escreva seu nome."] : !L ? [l, "Escolha a loja para retirar."] : falta.length ? [l, "Esta loja não tem: " + falta.join(", ") + ". Escolha a outra ou tire da encomenda."] : !d.value || d.value < U.agora().data ? [d, "Escolha um dia a partir de hoje."] : !U.turnos(L, a, d.value).length ? [d, "A loja está fechada nesse dia. Escolha outro."] : null;
+    const ag = U.agora(), acabou = achados().filter(x => !x.p.disponivel).map(x => x.p.nome);
+    const hojeNao = !L || d.value !== ag.data ? "" : U.turnos(L, a, ag.data).every(t => t[1] <= ag.hora) ? "A loja já fechou hoje. Escolha outro dia." : acabou.length ? "Acabou por hoje: " + acabou.join(", ") + ". Escolha outro dia ou tire da encomenda." : "";
+    const er = !n.value.trim() ? [n, "Escreva seu nome."] : !L ? [l, "Escolha a loja para retirar."] : falta.length ? [l, "Esta loja não tem: " + falta.join(", ") + ". Escolha a outra ou tire da encomenda."] : !d.value || d.value < U.agora().data ? [d, "Escolha um dia a partir de hoje."] : !U.turnos(L, a, d.value).length ? [d, "A loja está fechada nesse dia. Escolha outro."] : hojeNao ? [d, hojeNao] : null;
     [n, l, d].forEach(x => x.setAttribute("aria-invalid", String(!!er && er[0] === x)));
     $("#erro").textContent = er ? er[1] : ""; if (er) { er[0].focus(); return; }
     const obs = $("#p-obs").value.trim();
