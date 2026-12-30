@@ -4,7 +4,7 @@ window.DELCI_EXEMPLO = function () {
   const dia = n => new Date(Date.now() + n * 864e5).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
   const p = (id, categoria, nome, preco, unidade, descricao, foto, mais) => Object.assign({
     id, categoria, nome, preco, unidade, descricao, foto: foto ? "img/" + foto + ".webp" : "", loja1: true, loja2: true,
-    disponivel: true, encomenda: false, destaque: false, preco_destaque: null, destaque_texto: "", destaque_inicio: null, destaque_fim: null, ordem: 0
+    disponivel: true, encomenda: true, destaque: false, preco_destaque: null, destaque_texto: "", destaque_inicio: null, destaque_fim: null, ordem: 0
   }, mais);
   const produtos = [
     p("cuca-linguica", "Cucas", "Cuca de linguiça", 28, "unidade", "Massa macia, linguiça e farofa por cima.", "linguica", { encomenda: true, destaque: true, preco_destaque: 25, destaque_texto: "Doce com salgado, do jeito daqui", destaque_fim: dia(5) }),

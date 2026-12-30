@@ -6,7 +6,7 @@
   const etiqueta = p => {
     const v = U.preco(p); if (v === null || v === undefined || v === "") return null;
     const antes = v !== p.preco && p.preco !== null && Number(p.preco) > Number(v);
-    return el("span", { class: "etiqueta" }, antes ? el("s", { "aria-label": "antes " + dinheiro(p.preco) }, dinheiro(p.preco)) : null, dinheiro(v), p.unidade && p.unidade !== "unidade" ? el("small", {}, "o " + p.unidade) : null);
+    return el("span", { class: "etiqueta" }, antes ? el("s", { "aria-label": "antes " + dinheiro(p.preco) }, dinheiro(p.preco)) : null, dinheiro(v), p.unidade && p.unidade !== "unidade" ? el("small", {}, (/^(garrafa|fatia|dúzia)$/.test(p.unidade) ? "a " : "o ") + p.unidade) : null);
   };
   const pedir = (p, classe) => p.encomenda && (p.loja1 || p.loja2) ? el("button", { type: "button", class: classe, "aria-label": "Encomendar " + p.nome, onclick: () => soma(p.id, 1, true) }, "Encomendar") : null;
   const visivel = p => p.loja1 || p.loja2;
@@ -62,7 +62,7 @@
     const v = achados(), n = v.reduce((s, x) => s + x.q, 0), sem = v.some(x => U.preco(x.p) === null);
     $("#qtd").hidden = !n; $("#qtd").textContent = n; $("#lista-vazia").hidden = !!n; $("#pedido").hidden = !n;
     $("#total").textContent = sem ? "A combinar" : dinheiro(v.reduce((s, x) => s + x.q * Number(U.preco(x.p)), 0));
-    $("#linhas").replaceChildren(...v.map(({ p, q }) => el("li", {}, el("span", {}, el("strong", {}, p.nome), el("br"), U.preco(p) === null ? "Preço a combinar" : dinheiro(U.preco(p))), el("span", { class: "contas" }, el("button", { type: "button", "aria-label": "Tirar um: " + p.nome, onclick: () => soma(p.id, -1) }, "−"), el("b", {}, q), el("button", { type: "button", "aria-label": "Mais um: " + p.nome, onclick: () => soma(p.id, 1) }, "+")))));
+    $("#linhas").replaceChildren(...v.map(({ p, q }) => el("li", {}, el("span", {}, el("strong", {}, p.nome), el("br"), U.preco(p) === null ? "Preço a combinar" : dinheiro(U.preco(p)) + (p.unidade && p.unidade !== "unidade" ? " " + (/^(garrafa|fatia|dúzia)$/.test(p.unidade) ? "a " : "o ") + p.unidade : "")), el("span", { class: "contas" }, el("button", { type: "button", "aria-label": "Tirar um: " + p.nome, onclick: () => soma(p.id, -1) }, "−"), el("b", {}, q), el("button", { type: "button", "aria-label": "Mais um: " + p.nome, onclick: () => soma(p.id, 1) }, "+")))));
   }
   const dlg = $("#lista");
   $("#abrir-lista").onclick = () => { dlg.showModal(); document.documentElement.style.overflow = "hidden"; };
@@ -76,7 +76,7 @@
     [n, l, d].forEach(x => x.setAttribute("aria-invalid", String(!!er && er[0] === x)));
     $("#erro").textContent = er ? er[1] : ""; if (er) { er[0].focus(); return; }
     const obs = $("#p-obs").value.trim();
-    const t = ["Oi! Quero fazer uma encomenda pelo site da Delci.", "", ...achados().map(x => "• " + x.q + "x " + x.p.nome + (U.preco(x.p) === null ? "" : " (" + dinheiro(U.preco(x.p) * x.q) + ")")), "", "*Total previsto:* " + $("#total").textContent, "*Nome:* " + n.value.trim(), "*Retirar:* " + L.nome, "*Dia:* " + U.data(d.value), ...(obs ? ["*Recado:* " + obs] : [])].join("\n").replace(/\u00a0/g, " ");
+    const t = ["Oi! Quero fazer uma encomenda pelo site da Delci.", "", ...achados().map(x => "• " + x.q + (x.p.unidade === "kg" ? " kg de " : "x ") + x.p.nome + (U.preco(x.p) === null ? "" : " (" + dinheiro(U.preco(x.p) * x.q) + ")")), "", "*Total previsto:* " + $("#total").textContent, "*Nome:* " + n.value.trim(), "*Retirar:* " + L.nome, "*Dia:* " + U.data(d.value), ...(obs ? ["*Recado:* " + obs] : [])].join("\n").replace(/\u00a0/g, " ");
     open(zap(L.whatsapp, t), "_blank", "noopener");
   };
 
